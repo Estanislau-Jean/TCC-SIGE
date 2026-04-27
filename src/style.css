@@ -1,9 +1,8 @@
-/* style.css - Clean & Minimalist */
 :root {
-    --primary-color: #A36B5E; /* Terracota mais suave/elegante */
+    --primary-color: #A36B5E; 
     --primary-hover: #8A564A;
-    --text-dark: #2C2C2C; /* Quase preto para visual moderno */
-    --bg-light: #F9F7F5; /* Bege muito claro */
+    --text-dark: #2C2C2C; 
+    --bg-light: #F9F7F5; 
 }
 
 body {
@@ -14,246 +13,94 @@ body {
     overflow-x: hidden;
 }
 
-/* Header Styles */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1.2rem 8%;
     background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px); /* Efeito de vidro */
+    backdrop-filter: blur(10px); 
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid #eaeaea;
 }
 
-.logo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+.logo h1 { margin: 0; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--text-dark); }
+.logo span { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: #888; }
+
+.desktop-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2rem; }
+.desktop-nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; }
+.desktop-nav a:hover { color: var(--primary-color); }
+
+/* Esconde no Desktop */
+.mobile-bottom-nav {
+    display: none; 
 }
 
-.logo h1 {
-    margin: 0;
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    font-weight: 600;
-    color: var(--text-dark);
-    letter-spacing: -1px;
-}
-
-.logo span {
-    font-size: 0.85rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #888;
-    margin-top: -5px;
-}
-
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 3rem;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--text-dark);
-    font-weight: 400;
-    font-size: 1rem;
-    position: relative;
-    transition: color 0.3s;
-}
-
-nav a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background-color: var(--primary-color);
-    transition: width 0.3s ease;
-}
-
-nav a:hover {
-    color: var(--primary-color);
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-.menu-toggle {
-    display: none;
-    cursor: pointer;
-}
-
-.bar {
-    display: block;
-    width: 25px;
-    height: 2px;
-    margin: 6px auto;
-    background-color: var(--text-dark);
-    transition: all 0.3s ease-in-out;
-}
-
-/* Hero Section */
-.hero {
-    position: relative;
-    background-image: url('https://images.unsplash.com/photo-1615397323044-67d87f583cc4?q=80&w=1920&auto=format&fit=crop'); /* Imagem de textura de creme real de alta qualidade */
-    background-size: cover;
-    background-position: center;
-    height: 85vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to right, rgba(249, 247, 245, 0.8), rgba(249, 247, 245, 0.4));
-    z-index: 1;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 700px;
-    padding: 3rem;
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(12px); /* Efeito Glassmorphism moderno */
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-}
-
-.hero h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 4rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    line-height: 1.1;
-    color: var(--text-dark);
-}
-
-.hero h2 i {
-    color: var(--primary-color);
-}
-
-.hero p {
-    font-size: 1.1rem;
-    margin-bottom: 2.5rem;
-    color: #555;
-    line-height: 1.6;
-    font-weight: 300;
-}
+.container { padding: 3rem 8%; max-width: 1200px; margin: 0 auto; }
+h2.page-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; margin-bottom: 2rem; }
 
 .cta-button {
-    display: inline-block;
-    background-color: var(--primary-color);
-    color: white;
-    padding: 1.2rem 3rem;
-    border-radius: 30px; /* Bordas arredondadas modernas */
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(163, 107, 94, 0.3);
+    background-color: var(--primary-color); color: white; padding: 1rem 2rem;
+    border-radius: 30px; text-decoration: none; font-weight: 600; text-transform: uppercase;
+    display: inline-block; border: none; cursor: pointer; text-align: center;
 }
+.cta-button:hover { background-color: var(--primary-hover); }
 
-.cta-button:hover {
-    background-color: var(--primary-hover);
-    transform: translateY(-2px); /* Efeito de elevação */
-    box-shadow: 0 6px 20px rgba(163, 107, 94, 0.4);
-}
+.form-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 500px; margin: 0 auto; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: 'Montserrat', sans-serif;}
 
-/* WhatsApp Button */
-.whatsapp-button {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    background-color: #25D366;
-    color: white;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-    z-index: 1001;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+.card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #f0f0f0; padding: 1.5rem; text-align: center; }
 
-.whatsapp-button:hover {
-    transform: scale(1.1) rotate(5deg);
-}
+.dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;}
+.stat-card { background: white; padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--primary-color); box-shadow: 0 2px 10px rgba(0,0,0,0.05);}
 
-.whatsapp-button svg {
-    width: 35px;
-    height: 35px;
-}
-
-/* Media Queries Mobile */
+/* =========================================
+   REGRAS PARA MOBILE (Telas menores)
+   ========================================= */
 @media screen and (max-width: 768px) {
-    header {
-        padding: 1rem 5%;
-    }
-
-    nav ul {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: rgba(255, 255, 255, 0.98);
-        text-align: center;
-        padding: 2rem 0;
-        gap: 2rem;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-    }
-
-    nav.active ul {
-        display: flex;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .menu-toggle.is-active .bar:nth-child(2) { opacity: 0; }
-    .menu-toggle.is-active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-    .menu-toggle.is-active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-    .hero-content {
-        margin: 0 20px;
-        padding: 2rem 1.5rem;
-    }
-
-    .hero h2 { font-size: 2.8rem; }
-    .hero p { font-size: 1rem; }
+    .desktop-nav { 
+        display: none !important; 
+    } 
     
-    .cta-button {
-        padding: 1rem 2rem;
-        font-size: 0.9rem;
+    body { 
+        padding-bottom: 80px !important; 
     }
 
-    .whatsapp-button {
-        width: 55px;
-        height: 55px;
-        bottom: 20px;
-        right: 20px;
+    .mobile-bottom-nav {
+        display: flex !important;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 65px;
+        background-color: white;
+        border-top: 1px solid #e0e0e0;
+        z-index: 9999 !important;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
+
+    .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #888;
+        font-size: 0.75rem;
+        gap: 4px;
+        flex: 1;
+        transition: color 0.3s;
+    }
+
+    .mobile-bottom-nav a.active { color: var(--primary-color); font-weight: 600; }
+    .mobile-bottom-nav a svg { width: 24px; height: 24px; fill: currentColor; }
+    
+    .dashboard-grid { grid-template-columns: 1fr; }
 }

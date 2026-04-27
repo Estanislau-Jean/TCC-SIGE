@@ -3,47 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poar Estética - Cuidado e Beleza</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <title>Poar Estética</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .hero { background: url('https://images.unsplash.com/photo-1615397323044-67d87f583cc4?q=80&w=1920&auto=format&fit=crop') center/cover; height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero-content { background: rgba(255,255,255,0.7); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px); }
+        .hero h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 10px;}
+    </style>
 </head>
 <body>
-    <header id="main-header">
-        <div class="logo">
-            <h1>Poar</h1>
-            <span>Estética</span>
-        </div>
-        <nav id="nav-menu">
+    <header>
+        <div class="logo"><h1>Poar</h1><span>Estética</span></div>
+        <nav class="desktop-nav">
             <ul>
-                <li><a href="#">Agendar</a></li>
-                <li><a href="#">Serviços</a></li>
-                <li><a href="#">Produtos</a></li>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="login.html">Área Restrita</a></li>
             </ul>
         </nav>
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-overlay"></div> <div class="hero-content">
-                <h2>A sua Beleza,<br><i>Elevada</i></h2>
-                <p>Cuidados essenciais para a sua pele radiante, com tecnologia e sofisticação.</p>
-                <a href="#" class="cta-button">Ver Catálogo e Serviços</a>
-            </div>
-        </section>
+    <main class="hero">
+        <div class="hero-content">
+            <h2>A sua Beleza, Elevada</h2>
+            <p>Cuidados essenciais para sua pele radiante</p>
+            <br>
+            <a href="catalogo.html" class="cta-button">Ver Catálogo</a>
+        </div>
     </main>
 
-    <a href="https://wa.me/5531999999999" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-            <path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32C100.3 32 0 132.3 0 255.9c0 39.5 10.3 78.1 29.8 111.9L0 480l116.3-30.5c32.8 17.9 69.8 27.3 107.6 27.3h.1c123.6 0 223.9-100.3 223.9-223.9c0-59.8-23.3-116-65.1-157.8zm-157 319.2h-.1c-33.5 0-66.3-9-94.8-26.1l-6.8-4l-70.5 18.5l18.8-68.8l-4.4-7c-18.7-29.7-28.6-64.2-28.6-99.7c0-101.3 82.4-183.7 183.8-183.7c49 0 95.1 19.1 130 53.9s54 81 54 130c0 101.4-82.4 183.8-183.8 183.8zm111-125.1c-6-3-35.6-17.5-41.1-19.5c-5.5-2-9.5-3-13.5 3c-4 6-15.5 19.5-19 23.5c-3.5 4-7 4.5-13 1.5c-6-3-25.3-9.3-48.2-29.8c-17.8-15.9-29.8-35.5-33.3-41.5c-3.5-6-.4-9.3 2.6-12.3c2.7-2.7 6-7 9-10.5c3-3.5 4-6 6-10c2-4 1-7.5-.5-10.5c-1.5-3-13.5-32.5-18.5-44.5c-4.9-11.8-9.9-10.2-13.5-10.4c-3.5-.2-7.5-.2-11.5-.2c-4 0-10.5 1.5-16 7.5c-5.5 6-21 20.5-21 50c0 29.5 21.5 58 24.5 62c3 4 42.2 64.5 102.2 90.5c14.3 6.2 25.4 10 34.1 12.8c14.3 4.5 27.3 3.9 37.6 2.3c11.4-1.7 35.6-14.5 40.6-28.5c5-14 5-26 3.5-28.5c-1.5-2.5-5.5-4-11.5-7z"/>
-        </svg>
-    </a>
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="active"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Início</span></a>
+        <a href="agendar.html"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg><span>Agendar</span></a>
+        <a href="catalogo.html"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg><span>Catálogo</span></a>
+        <a href="login.html"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Perfil</span></a>
+    </nav>
 
     <script src="script.js"></script>
 </body>
