@@ -3,56 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendar - Poar Estética</title>
+    <title>Agendar - Poar Estetica</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <div class="logo"><h1>Poar</h1><span>Estética</span></div>
-        <nav class="desktop-nav">
-             <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="agendar.html">Agendar</a></li>
-                <li><a href="catalogo.html">Catálogo</a></li>
-                <li><a href="login.html">Área Restrita</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="app-shell">
+        <header class="top-header">
+            <a href="index.html" class="header-brand">
+                <div class="header-logo">P</div>
+                <div><h1 class="header-title">Poar</h1><p class="header-subtitle">Estetica</p></div>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a>
+                <a href="agendar.html" class="nav-link active"><i class="far fa-calendar-plus"></i> Agendar</a>
+                <a href="catalogo.html" class="nav-link"><i class="fas fa-th-large"></i> Catalogo</a>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="header-link" id="header-user-btn"><i class="far fa-user"></i><span id="header-user-name">Entrar</span></a>
+            </div>
+        </header>
 
-    <main class="container">
-        <div class="form-card">
-            <h2 class="page-title" style="font-size: 2rem;">Novo Agendamento</h2>
-            <form>
-                <div class="form-group">
-                    <label>Nome Completo</label>
-                    <input type="text" placeholder="Seu nome">
+        <main class="main-content">
+            <div class="section" style="padding-top: 16px;">
+                <div class="flex items-center justify-between">
+                    <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-dark);">Agendar Visita</h2>
+                    <div class="booking-indicator" id="active-bookings-badge" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="active-bookings-count">0</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>WhatsApp</label>
-                    <input type="text" placeholder="(DD) 99999-9999">
+            </div>
+
+            <!-- Meus agendamentos pendentes -->
+            <div class="section hidden" id="my-bookings-section">
+                <div class="section-header"><h3 class="section-title text-sm">Seus Agendamentos</h3></div>
+                <div id="my-bookings-list" style="padding: 0 20px;"></div>
+            </div>
+
+            <!-- Calendario -->
+            <div class="calendar-header">
+                <div class="calendar-nav">
+                    <button onclick="changeMonth(-1)" aria-label="Mes anterior"><i class="fas fa-chevron-left"></i></button>
                 </div>
-                <div class="form-group">
-                    <label>Serviço Desejado</label>
-                    <select>
-                        <option>Limpeza de Pele</option>
-                        <option>Design de Sobrancelhas</option>
-                    </select>
+                <h2 id="calendar-month-label"></h2>
+                <div class="calendar-nav">
+                    <button onclick="changeMonth(1)" aria-label="Proximo mes"><i class="fas fa-chevron-right"></i></button>
                 </div>
-                <div class="form-group">
-                    <label>Data</label>
-                    <input type="date">
-                </div>
-                <button type="button" class="cta-button" style="width: 100%;">Confirmar Agendamento</button>
-            </form>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sab</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+
+            <div style="height: 24px;"></div>
+        </main>
+
+        <!-- MODAL: Horarios do dia -->
+        <div class="modal-overlay" id="day-overlay" onclick="closeDayModal()"></div>
+        <div class="bottom-sheet" id="day-sheet">
+            <div class="bottom-sheet-handle"></div>
+            <div class="flex items-center justify-between mb-16">
+                <h3 class="bottom-sheet-title" id="day-sheet-title" style="margin-bottom:0;"></h3>
+                <button class="btn btn-ghost btn-sm" onclick="closeDayModal()" style="color:var(--text-muted);"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="text-sm text-muted mb-16">Escolha um horario disponivel:</p>
+            <div class="time-grid" id="day-time-grid"></div>
         </div>
-    </main>
 
-    <nav class="mobile-bottom-nav">
-        <a href="index.html"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Início</span></a>
-        <a href="agendar.html"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg><span>Agendar</span></a>
-        <a href="catalogo.html"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg><span>Catálogo</span></a>
-        <a href="login.html"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Perfil</span></a>
-    </nav>
-    <script src="script.js"></script>
+        <!-- MODAL: Servicos para o horario -->
+        <div class="modal-overlay" id="svc-overlay" onclick="closeSvcModal()"></div>
+        <div class="bottom-sheet" id="svc-sheet">
+            <div class="bottom-sheet-handle"></div>
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="bottom-sheet-title" id="svc-sheet-title" style="margin-bottom:0;"></h3>
+                <button class="btn btn-ghost btn-sm" onclick="closeSvcModal()" style="color:var(--text-muted);"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="text-sm text-muted mb-16" id="svc-sheet-subtitle"></p>
+            <div id="svc-options-list"></div>
+        </div>
+
+        <!-- MODAL: Confirmar / Login -->
+        <div class="modal-overlay" id="confirm-overlay" onclick="closeConfirmModal()"></div>
+        <div class="bottom-sheet" id="confirm-sheet">
+            <div class="bottom-sheet-handle"></div>
+            <div id="confirm-content"></div>
+        </div>
+
+        <!-- MODAL: Sem Agenda -->
+        <div class="modal-overlay" id="noagenda-overlay" onclick="closeNoAgendaModal()"></div>
+        <div class="bottom-sheet" id="noagenda-sheet">
+            <div class="bottom-sheet-handle"></div>
+            <button class="btn btn-ghost btn-sm" onclick="closeNoAgendaModal()" style="position:absolute;top:16px;right:16px;color:var(--text-muted);z-index:2;"><i class="fas fa-times"></i></button>
+            <div class="no-agenda-body">
+                <div class="no-agenda-icon-wrap">
+                    <div class="no-agenda-glow"></div>
+                    <div class="no-agenda-icon"><i class="far fa-calendar-xmark"></i></div>
+                </div>
+                <h3 class="no-agenda-title">Sem agenda disponível</h3>
+                <p class="no-agenda-sub" id="noagenda-date-label"></p>
+                <p class="no-agenda-desc">Este dia ainda não tem horários configurados. Deseja receber um aviso pelo WhatsApp quando abrirmos agenda para esta data?</p>
+                <div id="noagenda-alert-status"></div>
+                <button class="btn btn-primary btn-full no-agenda-btn" id="noagenda-alert-btn" onclick="subscribeAgendaAlert()">
+                    <i class="fab fa-whatsapp"></i> Quero ser avisado!
+                </button>
+                <p class="text-xs text-muted" style="margin-top:12px;text-align:center;">Só enviaremos um aviso quando os horários deste dia forem liberados.</p>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-btn"><i class="fas fa-home"></i><span>Inicio</span></a>
+            <a href="agendar.html" class="nav-btn active"><i class="far fa-calendar-plus"></i><span>Agendar</span></a>
+            <a href="catalogo.html" class="nav-btn"><i class="fas fa-th-large"></i><span>Catalogo</span></a>
+            <a href="login.html" class="nav-btn"><i class="far fa-user"></i><span>Entrar</span></a>
+        </nav>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let currentYear, currentMonth;
+        let selectedDate = null, selectedTime = null, selectedService = null;
+        let cachedAvailability = {};
+        let cachedBlockedDates = [];
+        let cachedServices = [];
+        let cachedBookings = [];
+
+        const MONTHS = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const now = new Date();
+            currentYear = now.getFullYear();
+            currentMonth = now.getMonth();
+
+            // Show skeleton calendar immediately
+            document.getElementById('calendar-month-label').textContent = `${MONTHS[currentMonth]} ${currentYear}`;
+            document.getElementById('calendar-grid').innerHTML = skeletonCalendar();
+
+            await initAuth();
+            updateNavState();
+            applyLogoConfig();
+
+            // Load data in parallel
+            try {
+                const [avail, blocked, services] = await Promise.all([
+                    getAvailability(),
+                    getBlockedDates(),
+                    getServices()
+                ]);
+                cachedAvailability = avail;
+                cachedBlockedDates = blocked;
+                cachedServices = services;
+            } catch(e) { console.error(e); }
+
+            renderCalendar();
+            loadMyBookings();
+        });
+
+        async function loadMyBookings() {
+            const user = getProfile();
+            if (!user) return;
+            try {
+                const bookings = await getBookingsByClient(user.email);
+                const today = new Date().toISOString().split('T')[0];
+                // Show active bookings + recently cancelled (with reason)
+                const relevant = bookings.filter(b => b.date >= today || b.status === 'cancelado');
+                const active = relevant.filter(b => b.status !== 'cancelado');
+
+                if (active.length > 0) {
+                    document.getElementById('active-bookings-badge').style.display = 'inline-flex';
+                    document.getElementById('active-bookings-count').textContent = `${active.length} agendamento${active.length > 1 ? 's' : ''}`;
+                }
+
+                if (relevant.length > 0) {
+                    const section = document.getElementById('my-bookings-section');
+                    section.classList.remove('hidden');
+                    const list = document.getElementById('my-bookings-list');
+                    list.innerHTML = relevant.map(b => {
+                        const statusClass = 'status-' + b.status;
+                        const statusLabel = b.status === 'pendente' ? 'Pendente aprovacao'
+                            : b.status === 'confirmado' ? 'Confirmado'
+                            : b.status === 'cancelado' ? 'Recusado' : b.status;
+                        const cancelInfo = b.status === 'cancelado' && b.cancelReason
+                            ? `<div class="text-xs" style="color:var(--danger); margin-top:4px;"><i class="fas fa-info-circle"></i> Motivo: ${b.cancelReason}</div>` : '';
+                        return `
+                            <div class="agenda-item">
+                                <div style="min-width:55px;">
+                                    <div class="agenda-time">${b.time}</div>
+                                    <div class="text-xs text-muted">${formatDateShort(b.date)}</div>
+                                </div>
+                                <div class="agenda-info" style="flex:1;">
+                                    <div class="agenda-client">${b.serviceName}</div>
+                                    <div class="agenda-service">${b.duration}min</div>
+                                    ${cancelInfo}
+                                </div>
+                                <span class="status-badge ${statusClass}">${statusLabel}</span>
+                            </div>`;
+                    }).join('');
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            document.getElementById('calendar-month-label').textContent = `${MONTHS[currentMonth]} ${currentYear}`;
+            const grid = document.getElementById('calendar-grid');
+            grid.classList.add('stagger-in');
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            const blockedSet = new Set(cachedBlockedDates.map(b => b.date || b.id));
+
+            let html = '';
+            for (let i = firstDay - 1; i >= 0; i--) {
+                html += `<div class="calendar-day other-month">${prevMonthDays - i}</div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(currentYear, currentMonth, d);
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dow = dateObj.getDay();
+                const isPast = dateStr < todayStr;
+                const isToday = dateStr === todayStr;
+                const isBlocked = blockedSet.has(dateStr);
+                const dayConfig = cachedAvailability[String(dow)];
+                const dayEnabled = dayConfig && dayConfig.enabled;
+
+                let classes = 'calendar-day';
+                if (isToday) classes += ' today';
+                if (isPast || !dayEnabled || isBlocked) classes += ' disabled';
+
+                const clickable = !isPast && dayEnabled && !isBlocked;
+                const noAgendaClickable = !isPast && !dayEnabled && !isBlocked;
+                if (noAgendaClickable) classes += ' no-agenda';
+                let onclick = '';
+                if (clickable) onclick = `onclick="openDay('${dateStr}', ${dow})"`;
+                else if (noAgendaClickable) onclick = `onclick="openNoAgendaModal('${dateStr}')"`;
+                html += `<div class="${classes}" ${onclick}>${d}</div>`;
+            }
+
+            const totalCells = firstDay + daysInMonth;
+            const rem = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+            for (let i = 1; i <= rem; i++) {
+                html += `<div class="calendar-day other-month">${i}</div>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        async function openDay(dateStr, dow) {
+            selectedDate = dateStr;
+            selectedTime = null;
+            selectedService = null;
+
+            // Highlight
+            document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+            const dayNum = parseInt(dateStr.split('-')[2]);
+            document.querySelectorAll('.calendar-day:not(.other-month):not(.disabled)').forEach(d => {
+                if (parseInt(d.textContent) === dayNum) d.classList.add('selected');
+            });
+
+            const date = new Date(dateStr + 'T12:00:00');
+            const label = date.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+            document.getElementById('day-sheet-title').textContent = label.charAt(0).toUpperCase() + label.slice(1);
+
+            // Load bookings for this date
+            try {
+                cachedBookings = await getBookingsByDate(dateStr);
+            } catch(e) { cachedBookings = []; }
+
+            const slots = generateTimeSlotsFromAvailability(cachedAvailability, dow);
+            const grid = document.getElementById('day-time-grid');
+
+            if (slots.length === 0) {
+                grid.innerHTML = '<p class="text-sm text-muted text-center" style="grid-column:1/-1; padding:20px;">Sem horarios disponiveis neste dia.</p>';
+            } else {
+                grid.innerHTML = slots.map(slot => {
+                    const blocked = isSlotFullyBlocked(dateStr, slot, cachedBookings, cachedServices);
+                    return `<button class="time-slot ${blocked ? 'disabled' : ''}" ${!blocked ? `onclick="openTimeServices('${slot}')"` : ''}>${slot}</button>`;
+                }).join('');
+            }
+
+            openModal('day-overlay', 'day-sheet');
+        }
+
+        function closeDayModal() { closeModal('day-overlay', 'day-sheet'); }
+
+        // ===== SEM AGENDA MODAL =====
+        let noAgendaDate = null;
+
+        function openNoAgendaModal(dateStr) {
+            noAgendaDate = dateStr;
+            const date = new Date(dateStr + 'T12:00:00');
+            const label = date.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+            document.getElementById('noagenda-date-label').textContent =
+                label.charAt(0).toUpperCase() + label.slice(1);
+
+            // Reset state
+            const statusEl = document.getElementById('noagenda-alert-status');
+            const btn = document.getElementById('noagenda-alert-btn');
+            statusEl.innerHTML = '';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fab fa-whatsapp"></i> Quero ser avisado!';
+
+            // If not logged in, change button
+            const user = getProfile();
+            if (!user) {
+                btn.innerHTML = '<i class="far fa-user"></i> Entre para ser avisado';
+                btn.onclick = () => { window.location.href = 'login.html'; };
+            } else {
+                btn.onclick = subscribeAgendaAlert;
+            }
+
+            openModal('noagenda-overlay', 'noagenda-sheet');
+        }
+
+        function closeNoAgendaModal() { closeModal('noagenda-overlay', 'noagenda-sheet'); }
+
+        async function subscribeAgendaAlert() {
+            const user = getProfile();
+            if (!user) { window.location.href = 'login.html'; return; }
+            if (!user.phone) {
+                showToast('Adicione seu WhatsApp no perfil para receber alertas.', 'error');
+                return;
+            }
+            const btn = document.getElementById('noagenda-alert-btn');
+            const statusEl = document.getElementById('noagenda-alert-status');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+            try {
+                await db.collection('agendaAlerts').add({
+                    date: noAgendaDate,
+                    clientEmail: user.email,
+                    clientName: user.name || '',
+                    clientPhone: user.phone,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                btn.innerHTML = '<i class="fas fa-check"></i> Aviso registrado!';
+                btn.style.background = 'var(--success, #4caf50)';
+                statusEl.innerHTML = `<div style="background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.3);border-radius:8px;padding:8px 12px;margin-bottom:12px;text-align:center;">
+                    <i class="fab fa-whatsapp" style="color:#25d366;"></i>
+                    <span class="text-sm" style="color:#2e7d32;"> Você será avisado em ${user.phone} quando abrirmos horários para este dia!</span>
+                </div>`;
+            } catch(e) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fab fa-whatsapp"></i> Quero ser avisado!';
+                showToast('Erro ao registrar alerta: ' + e.message, 'error');
+            }
+        }
+
+        function openTimeServices(time) {
+            selectedTime = time;
+            closeDayModal();
+
+            const dayLabel = formatDateShort(selectedDate);
+            document.getElementById('svc-sheet-title').textContent = `Servicos as ${time}`;
+            document.getElementById('svc-sheet-subtitle').textContent = `${dayLabel} — Selecione o servico desejado`;
+
+            const container = document.getElementById('svc-options-list');
+            container.innerHTML = cachedServices.map(svc => {
+                const reason = getUnavailableReason(selectedDate, time, svc, cachedBookings, cachedServices);
+                const available = !reason;
+                return `
+                    <div class="service-option ${available ? '' : 'unavailable'}" ${available ? `onclick="selectServiceForBooking('${svc.id}')"` : ''}>
+                        <div class="service-option-icon"><i class="fas ${available ? 'fa-spa' : 'fa-ban'}"></i></div>
+                        <div class="service-option-info">
+                            <div class="service-option-name">${svc.name}</div>
+                            <div class="service-option-meta"><i class="far fa-clock"></i> ${svc.duration} min</div>
+                            ${!available ? `<div class="service-option-reason"><i class="fas fa-info-circle"></i> ${reason}</div>` : ''}
+                        </div>
+                        <div class="service-option-price">R$ ${fmtPrice(svc.price)}</div>
+                    </div>`;
+            }).join('');
+
+            setTimeout(() => openModal('svc-overlay', 'svc-sheet'), 200);
+        }
+
+        function closeSvcModal() { closeModal('svc-overlay', 'svc-sheet'); }
+
+        function selectServiceForBooking(svcId) {
+            selectedService = cachedServices.find(s => s.id === svcId);
+            if (!selectedService) return;
+            closeSvcModal();
+
+            if (isLoggedIn()) {
+                showConfirmation();
+            } else {
+                showLoginPrompt();
+            }
+        }
+
+        function showLoginPrompt() {
+            document.getElementById('confirm-content').innerHTML = `
+                <div class="text-center">
+                    <i class="far fa-user-circle" style="font-size:3rem; color:var(--brand-400); margin-bottom:12px;"></i>
+                    <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-dark); margin-bottom:6px;">Faca login para agendar</h3>
+                    <p class="text-sm text-muted mb-24">Voce precisa estar logada para confirmar um agendamento.</p>
+                    <div class="card mb-16" style="text-align:left; background:var(--bg-app);">
+                        <p class="text-xs text-muted mb-4">Resumo do agendamento:</p>
+                        <p class="text-sm fw-600">${selectedService.name}</p>
+                        <p class="text-xs text-muted">${formatDateBR(selectedDate)} as ${selectedTime}</p>
+                        <p class="text-sm fw-700 mt-4" style="color:var(--accent);">R$ ${fmtPrice(selectedService.price)}</p>
+                    </div>
+                    <a href="login.html" class="btn btn-primary btn-full btn-lg mb-12"><i class="fas fa-sign-in-alt"></i> Fazer Login</a>
+                    <a href="login.html" class="btn btn-outline btn-full"><i class="fas fa-user-plus"></i> Criar Conta</a>
+                    <button class="btn btn-ghost btn-full mt-8" onclick="closeConfirmModal()" style="color:var(--text-muted);">Voltar</button>
+                </div>`;
+            setTimeout(() => openModal('confirm-overlay', 'confirm-sheet'), 200);
+        }
+
+        function showConfirmation() {
+            const user = getProfile();
+            const dateLabel = formatDateBR(selectedDate);
+            const existingPhone = user.phone || '';
+
+            document.getElementById('confirm-content').innerHTML = `
+                <div class="text-center">
+                    <i class="far fa-calendar-check" style="font-size:3rem; color:var(--accent); margin-bottom:12px;"></i>
+                    <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-dark); margin-bottom:6px;">Confirmar Agendamento?</h3>
+                    <p class="text-sm text-muted mb-16">Revise os detalhes abaixo:</p>
+                    <div class="card mb-16" style="text-align:left;">
+                        <div class="flex items-center gap-12 mb-12">
+                            <div class="service-option-icon"><i class="fas fa-spa"></i></div>
+                            <div>
+                                <p class="fw-600" style="font-size:0.9rem;">${selectedService.name}</p>
+                                <p class="text-xs text-muted">${selectedService.duration} min</p>
+                            </div>
+                        </div>
+                        <div style="border-top:1px solid var(--border-light); padding-top:12px;">
+                            <div class="flex justify-between mb-8"><span class="text-sm text-muted">Data</span><span class="text-sm fw-600">${dateLabel}</span></div>
+                            <div class="flex justify-between mb-8"><span class="text-sm text-muted">Horario</span><span class="text-sm fw-600">${selectedTime}</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-muted">Valor</span><span class="text-sm fw-700" style="color:var(--accent);">R$ ${fmtPrice(selectedService.price)}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="text-align:left;">
+                        <label class="form-label">Telefone para contato (WhatsApp)</label>
+                        ${existingPhone ? `
+                        <div id="phone-display" class="flex items-center justify-between mb-8">
+                            <p class="text-sm fw-600 mb-0"><i class="fab fa-whatsapp" style="color:#25d366;"></i> ${existingPhone}</p>
+                            <button class="btn btn-ghost btn-sm" style="color:var(--accent); font-size:0.8rem;" onclick="document.getElementById('phone-display').style.display='none'; document.getElementById('phone-edit').style.display='block';">
+                                <i class="fas fa-pen"></i> Editar
+                            </button>
+                        </div>
+                        <div id="phone-edit" style="display:none;">
+                            <input type="tel" class="form-control" id="confirm-phone" value="${existingPhone}" placeholder="(00) 00000-0000">
+                        </div>
+                        ` : `
+                        <input type="tel" class="form-control" id="confirm-phone" placeholder="(00) 00000-0000">
+                        `}
+                        <p class="form-hint">A confirmacao sera enviada para este numero.</p>
+                    </div>
+
+                    <div class="card mb-16" style="background:var(--warning-bg); text-align:left;">
+                        <p class="text-xs" style="color:var(--warning);"><i class="fas fa-info-circle"></i> Apos confirmar, seu agendamento ficara <strong>pendente de aprovacao</strong>. Voce recebera uma confirmacao por WhatsApp assim que for aprovado.</p>
+                    </div>
+
+                    <button class="btn btn-primary btn-full btn-lg" onclick="finalizeBooking()"><i class="fas fa-check"></i> Confirmar Agendamento</button>
+                    <button class="btn btn-ghost btn-full mt-8" onclick="closeConfirmModal()" style="color:var(--text-muted);">Cancelar</button>
+                </div>`;
+
+            setTimeout(() => {
+                openModal('confirm-overlay', 'confirm-sheet');
+                const phoneEl = document.getElementById('confirm-phone');
+                if (phoneEl) applyPhoneMask(phoneEl);
+            }, 200);
+        }
+
+        async function finalizeBooking() {
+            const user = getProfile();
+            let phone = user.phone || '';
+
+            const phoneEl = document.getElementById('confirm-phone');
+            if (phoneEl) {
+                phone = phoneEl.value.trim();
+                if (!phone || phone.replace(/\D/g,'').length < 10) {
+                    showToast('Informe seu telefone para contato', 'error');
+                    return;
+                }
+                // Save phone to profile
+                await updateUserProfile(user.uid, { phone });
+                user.phone = phone;
+            }
+
+            try {
+                await addBooking({
+                    serviceId: selectedService.id,
+                    serviceName: selectedService.name,
+                    date: selectedDate,
+                    time: selectedTime,
+                    duration: selectedService.duration,
+                    prepTime: selectedService.prepTime || 0,
+                    price: selectedService.price,
+                    clientName: user.name || user.email.split('@')[0],
+                    clientEmail: user.email,
+                    clientPhone: phone,
+                    clientUid: user.uid
+                });
+
+                closeConfirmModal();
+
+                document.getElementById('confirm-content').innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-clock" style="font-size:3.5rem; color:var(--warning); margin-bottom:16px;"></i>
+                        <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-dark); margin-bottom:6px;">Pedido Marcado!</h3>
+                        <p class="text-sm text-muted mb-8">Pendente confirmacao da administradora.</p>
+                        <span class="status-badge status-pendente mb-24" style="display:inline-flex;"><i class="fas fa-hourglass-half"></i> Pendente aprovacao</span>
+                        <div class="card mb-24" style="text-align:left;">
+                            <p class="text-sm"><strong>Servico:</strong> ${selectedService.name}</p>
+                            <p class="text-sm mt-8"><strong>Data:</strong> ${formatDateBR(selectedDate)}</p>
+                            <p class="text-sm mt-8"><strong>Horario:</strong> ${selectedTime}</p>
+                            <p class="text-sm mt-8"><strong>Valor:</strong> R$ ${fmtPrice(selectedService.price)}</p>
+                        </div>
+                        <p class="text-xs text-muted mb-16"><i class="fab fa-whatsapp" style="color:#25d366;"></i> Voce recebera uma mensagem no WhatsApp quando for aprovado.</p>
+                        <button class="btn btn-primary btn-full" onclick="closeConfirmModal(); renderCalendar(); loadMyBookings();">Fechar</button>
+                    </div>`;
+                setTimeout(() => openModal('confirm-overlay', 'confirm-sheet'), 100);
+                showToast('Agendamento enviado para aprovacao!', 'success');
+            } catch (err) {
+                showToast('Erro ao agendar: ' + err.message, 'error');
+                console.error(err);
+            }
+        }
+
+        function closeConfirmModal() { closeModal('confirm-overlay', 'confirm-sheet'); }
+    </script>
 </body>
 </html>
